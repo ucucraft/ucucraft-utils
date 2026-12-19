@@ -11,13 +11,11 @@ enchantment-limit:
   scan-on-pickup: true
   # max-level: cap the level (higher levels are reduced).
   # banned: true removes the enchantment entirely so it never appears.
-  enchantments:
-    minecraft:protection:
-      max-level: 3
-    minecraft:sharpness:
-      max-level: 4
-    minecraft:mending:
-      banned: false
+  # Empty by default: UCUCraft Skills sets the enchanting levels (ordinary I, Runesmith trims and
+  # carving up to the vanilla maximum), and a cap here would also cut carved gear. Example:
+  #   minecraft:protection:
+  #     max-level: 3
+  enchantments: {}
 
 # 2. Limit or disable explosion damage from crystals, beds, anchors and TNT minecarts.
 # mode: OFF (no damage / prevented) | LIMIT (cap to max-damage) | VANILLA
