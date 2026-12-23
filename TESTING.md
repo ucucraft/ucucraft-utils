@@ -40,3 +40,16 @@ Checked locally with two clients: country tag, Revered gold and Hostile dark red
 - [ ] Leaving or joining a country updates the tag
 - [ ] Without Countries the entries are plain names with ping, and nothing is logged
 - [ ] A tab-list plugin such as TAB, if one is ever installed, does not fight these names
+
+### Faster roads
+
+**Kind:** Needs testing · **Environment:** live or scratch server with a real client
+
+Checked on a scratch server with a test bot (the modifier is read from the console): +12% for a player on a dirt path, +6% on gravel, none on stone; +35% on a horse on a path, +17.5% on a pig on gravel, none on stone; the rider carries none, and the animal loses it on dismount.
+
+- [ ] Walking and sprinting along a path feel faster, and the speed drops right after stepping off
+- [ ] Jumping along a road keeps the speed, and there is no stutter or rubber-banding
+- [ ] A horse, camel and a pig with a carrot on a stick run faster on a road
+- [ ] A Mobs steed runs faster on a road and keeps its own speed elsewhere
+- [ ] The view (FOV) change when stepping on and off a road is not distracting
+- [ ] Opening a Countries menu while seated does not leave the view widened or narrowed

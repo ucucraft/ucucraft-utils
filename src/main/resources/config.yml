@@ -106,7 +106,34 @@ no-villagers:
   # Also remove wandering traders and their llamas.
   wandering-traders: true
 
-# 12. Distort a player's voice (Simple Voice Chat) while they are invisible.
+# 12. Roads are faster. Walking on a path or paved road gives a small push, and anything
+# ridden (horses, donkeys, camels, llamas, pigs, striders, steeds) gets a bigger one. Rough
+# roads give half. The bonus stays through jumps and ends when you step off the road.
+road-speed:
+  enabled: true
+  # Extra speed on a road: 0.12 is 12% faster.
+  player: 0.12
+  mount: 0.35
+  check-ticks: 4
+  # Block names (* matches anything) or #block_tag. Stairs, slabs and walls of a block are
+  # matched by the same names where the pattern allows.
+  roads:
+    - DIRT_PATH
+    - "*BRICK*"
+    - "*TILE*"
+    - "POLISHED_*"
+    - "COBBLESTONE*"
+    - "MOSSY_COBBLESTONE*"
+    - "COBBLED_DEEPSLATE*"
+    - "SMOOTH_STONE*"
+  rough:
+    - GRAVEL
+    - PACKED_MUD
+    - "*_PLANKS"
+    - "#wooden_slabs"
+    - "#wooden_stairs"
+
+# 13. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
 # Only proximity-heard listeners get the distorted voice; players in the speaker's
 # voice-chat group always hear them clean, same as normal.

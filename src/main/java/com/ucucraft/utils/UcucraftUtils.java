@@ -11,6 +11,7 @@ import com.ucucraft.utils.modules.ExplosiveLimitModule;
 import com.ucucraft.utils.modules.InvisKillModule;
 import com.ucucraft.utils.modules.MaceLimitModule;
 import com.ucucraft.utils.modules.NoVillagersModule;
+import com.ucucraft.utils.modules.RoadSpeedModule;
 import com.ucucraft.utils.modules.PearlCooldownModule;
 import com.ucucraft.utils.modules.RespawnProtectionModule;
 import com.ucucraft.utils.modules.TotemLimitModule;
@@ -68,6 +69,7 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new VoiceInvisModule(this));
         moduleManager.register(() -> new TabListModule(this));
         moduleManager.register(() -> new NoVillagersModule(this));
+        moduleManager.register(() -> new RoadSpeedModule(this));
     }
 
     public ConfigManager configs() {
