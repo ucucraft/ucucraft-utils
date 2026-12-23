@@ -7,6 +7,10 @@ tab list: TPS and your ping under it, and one entry per player (`tab-list` in `c
 
 Each entry reads `[Country] Name ☾ 42 ms`. With [Countries](https://github.com/ucucraft/ucucraft-countries) installed, the tag is the player's country, the name takes the colour of their social rating tier (dark red for Hostile up to gold for Revered, set by `rating.tiers` in the Countries config), and ☾ marks a player Countries counts as away (`raid.afk.minutes` there, 5 by default; turning the view, chatting, commands and building reset it). Without Countries the entry is the plain name and ping. `countries: false` drops the Countries parts and `ping-in-names: false` the ping. The text is under `tab-list` in `lang/<locale>.yml`; servers updated from an older build keep their language file, so the new `player`, `country` and `afk` keys are added and the old `name` key is no longer used.
 
+## No villagers
+
+There are no villagers on the server (`no-villagers` in `config.yml`). They do not spawn by breeding, from spawn eggs, by command or with new villages. Zombie villagers stay but cannot be cured. Villagers already in the world are removed when their chunk loads, and the console logs how many were in loaded chunks at startup. Wandering traders and their llamas go too unless `wandering-traders: false`. Village buildings still generate, empty.
+
 Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`.
 
 ## Commands

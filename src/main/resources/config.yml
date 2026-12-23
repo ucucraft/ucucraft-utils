@@ -98,7 +98,15 @@ tab-list:
   # The country tag, rating colour and AFK mark from Countries.
   countries: true
 
-# 11. Distort a player's voice (Simple Voice Chat) while they are invisible.
+# 11. No villagers: they never spawn (breeding, spawn eggs, village generation), zombie
+# villagers cannot be cured, and villagers already in the world are removed when their chunk
+# loads. Zombie villagers stay.
+no-villagers:
+  enabled: true
+  # Also remove wandering traders and their llamas.
+  wandering-traders: true
+
+# 12. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
 # Only proximity-heard listeners get the distorted voice; players in the speaker's
 # voice-chat group always hear them clean, same as normal.
