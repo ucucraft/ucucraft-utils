@@ -29,8 +29,8 @@ import java.util.regex.Pattern;
  * Roads are faster. A player on a path or paved road walks a little faster, and anything ridden
  * (horses, donkeys, camels, llamas, pigs, striders, the Mobs steeds) runs noticeably faster.
  * Rough roads (gravel, planks) give half. The bonus is a transient movement-speed modifier, so it
- * is never saved with the player or the animal; it is kept through jumps and taken off as soon as
- * the walker steps off the road, dismounts or leaves.
+ * is never saved with the player or the animal; in a jump the ground below counts, and the bonus is
+ * taken off as soon as the walker leaves the road, dismounts or quits.
  */
 public final class RoadSpeedModule extends AbstractModule {
 
@@ -129,9 +129,10 @@ public final class RoadSpeedModule extends AbstractModule {
     /** Sets the bonus for what is under the entity; returns whether it still has one. */
     private boolean update(LivingEntity entity, double bonus) {
         Boost now = boosted.get(entity.getUniqueId());
-        // Off the ground (a jump, a step down) the bonus stays as it was.
-        if (bonus > 0 && !entity.isOnGround()) return now != null;
-        double amount = bonus * under(entity);
+        double road = bonus <= 0 ? 0 : entity.isOnGround() ? under(entity) : below(entity);
+        // Nothing below within a jump's height (a fall, a bridge's edge): the bonus stays as it was.
+        if (road < 0) return now != null;
+        double amount = bonus * road;
         set(entity, amount);
         return amount > 0;
     }
@@ -141,6 +142,17 @@ public final class RoadSpeedModule extends AbstractModule {
         // A little below the feet, so paths, slabs and carpets count as the block walked on.
         Material type = entity.getLocation().subtract(0, 0.2, 0).getBlock().getType();
         return roads.getOrDefault(type, 0.0);
+    }
+
+    /** The same for the ground under a jump, so sprint-jumping neither misses the bonus nor carries it off the road; -1 for none near. */
+    private double below(LivingEntity entity) {
+        var block = entity.getLocation().subtract(0, 0.2, 0).getBlock();
+        for (int i = 0; i < 3; i++, block = block.getRelative(0, -1, 0)) {
+            Double road = roads.get(block.getType());
+            if (road != null) return road;
+            if (!block.isPassable() || block.isLiquid()) return 0;
+        }
+        return -1;
     }
 
     private void set(LivingEntity entity, double amount) {
