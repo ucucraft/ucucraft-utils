@@ -48,7 +48,9 @@ pvp-whitelist:
   list: "<gray>PvP-список: <white><players></white>"
 
 tab-list:
-  header: "<newline><white>UCUCraft</white><newline>"
+  # The logo is a glyph in the ucucraft:logo font from the UcucraftItems pack; the empty lines below
+  # it keep the player list from overlapping it (it is 40 pixels tall, a text line is 9).
+  header: "<newline><font:ucucraft:logo>\uE000</font><newline><newline><newline><newline><newline>"
   footer: "<newline><gray>TPS</gray> <tps>   <gray>Пінг</gray> <ping><newline>"
   # One player's entry: [Country] Name ☾ 42 ms. <name> is coloured by the player's social rating
   # tier; <country> and <afk> are empty without Countries, <ping> without ping-in-names.
