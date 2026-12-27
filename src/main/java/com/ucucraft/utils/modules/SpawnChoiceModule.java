@@ -74,9 +74,11 @@ public final class SpawnChoiceModule extends AbstractModule {
         }
     }
 
-    /** From UCUCraft Auth on the proxy: the id of the place the player chose in the lobby, in UTF-8. */
+    /** From UCUCraft Auth on the proxy: the id of the place the player chose in the lobby and the season, a line each in UTF-8. */
     private static final String CHANNEL = "ucucraft:start";
     private static final String PENDING = "?";
+    /** The season of players who chose before seasons were kept, and of a lobby that names none. */
+    private static final String FIRST_SEASON = "1";
     /** Ground nobody should arrive on. */
     private static final Set<Material> BAD = Set.of(Material.MAGMA_BLOCK, Material.CACTUS, Material.POWDER_SNOW,
             Material.CAMPFIRE, Material.SOUL_CAMPFIRE, Material.BEDROCK, Material.POINTED_DRIPSTONE, Material.ICE,
@@ -84,6 +86,9 @@ public final class SpawnChoiceModule extends AbstractModule {
 
     private final NamespacedKey choiceKey;
     private final NamespacedKey pointKey;
+    private final NamespacedKey seasonKey;
+    /** The season of a lobby choice on its way to being carried out. */
+    private final Map<UUID, String> seasons = new HashMap<>();
     private final List<Place> places = new ArrayList<>();
     private final Set<UUID> choosing = new HashSet<>();
     /** Players whose place is being loaded; their menu is already closed. */
@@ -103,6 +108,7 @@ public final class SpawnChoiceModule extends AbstractModule {
         super(plugin);
         choiceKey = new NamespacedKey(plugin, "spawn_choice");
         pointKey = new NamespacedKey(plugin, "spawn_point");
+        seasonKey = new NamespacedKey(plugin, "spawn_season");
     }
 
     @Override
@@ -200,6 +206,7 @@ public final class SpawnChoiceModule extends AbstractModule {
         choosing.clear();
         notBefore.clear();
         leaving.clear();
+        seasons.clear();
     }
 
     /** Shows the menu to a player as if they were new. False when no places are configured. */
@@ -225,18 +232,23 @@ public final class SpawnChoiceModule extends AbstractModule {
     }
 
     /**
-     * The place chosen in the lobby. It comes on every visit and counts once: for a new player, or
-     * one from before there was a choice.
+     * The place chosen in the lobby. It comes on every visit and counts once a season: for a new
+     * player, one from before there was a choice, or one the lobby let choose again.
      */
-    private void fromLobby(Player player, String id) {
+    private void fromLobby(Player player, String message) {
+        String[] lines = message.split("\n", 2);
+        String id = lines[0];
+        String season = lines.length > 1 ? lines[1] : FIRST_SEASON;
         String choice = choice(player);
-        if (choice != null && !choice.equals(PENDING)) return;
+        String last = player.getPersistentDataContainer().getOrDefault(seasonKey, PersistentDataType.STRING, FIRST_SEASON);
+        if (choice != null && !choice.equals(PENDING) && season.equals(last)) return;
         Place place = places.stream().filter(p -> p.id().equals(id)).findFirst().orElse(null);
         if (place == null) {
             plugin.getLogger().warning("The lobby sent " + player.getName() + " to '" + id + "', which is not in spawn-choice.places.");
             return;
         }
-        if (choice == null) ask(player);
+        if (!PENDING.equals(choice)) ask(player);
+        seasons.put(player.getUniqueId(), season);
         go(player, place);
     }
 
@@ -245,6 +257,7 @@ public final class SpawnChoiceModule extends AbstractModule {
         choosing.remove(event.getPlayer().getUniqueId());
         leaving.remove(event.getPlayer().getUniqueId());
         notBefore.remove(event.getPlayer().getUniqueId());
+        seasons.remove(event.getPlayer().getUniqueId());
     }
 
     /** Opens the menu again for everyone who closed it, or whose screen something else took. */
@@ -347,6 +360,8 @@ public final class SpawnChoiceModule extends AbstractModule {
             if (!done || !choosing.remove(id)) return;
             var data = player.getPersistentDataContainer();
             data.set(choiceKey, PersistentDataType.STRING, place.id());
+            String season = seasons.remove(id);
+            if (season != null) data.set(seasonKey, PersistentDataType.STRING, season);
             data.set(pointKey, PersistentDataType.INTEGER_ARRAY, new int[]{spot.getBlockX(), spot.getBlockY(), spot.getBlockZ()});
             player.setFallDistance(0);
             player.setNoDamageTicks(60);
