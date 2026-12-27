@@ -11,7 +11,7 @@ import java.util.Locale;
 
 /**
  * What the tab list shows from Countries: the player's country in the colour of
- * its rating and whether they are away. Only loaded while Countries is enabled.
+ * its rating and whether they are away; and, for combat tagging, who is whose countryman. Only loaded while Countries is enabled.
  */
 final class CountriesTab {
 
@@ -43,6 +43,12 @@ final class CountriesTab {
             oldCountryApi = true;
             return null;
         }
+    }
+
+    /** Whether both players belong to the same country. */
+    boolean sameCountry(Player a, Player b) {
+        CountryView country = country(a);
+        return country != null && country.members().contains(b.getUniqueId());
     }
 
     boolean afk(Player player) {

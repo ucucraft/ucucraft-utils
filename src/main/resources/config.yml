@@ -80,6 +80,8 @@ combat-logout:
   enabled: true
   combat-seconds: 15
   friendly-fire-mutual: true
+  # Hits between citizens of the same country (Countries) do not start combat either.
+  ignore-countrymen: true
   action-bar-refresh: 10
   expired-display-seconds: 3
 

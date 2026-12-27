@@ -42,7 +42,7 @@ Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`
 | Command | Who | Effect |
 |---|---|---|
 | `/utils` or `/utils help` | everyone | List the commands you can use |
-| `/utils pvp <add\|remove\|list> [player]` | everyone | Your PvP whitelist. Hits between two players who added each other do not start combat tagging |
+| `/utils pvp <add\|remove\|list> [player]` | everyone | Your PvP whitelist. Hits between two players who added each other do not start combat tagging. Citizens of one country need no whitelist: their hits never do (`combat-logout.ignore-countrymen`) |
 | `/utils combat <player> [seconds]` | admin | Combat-tag a player, for testing |
 | `/utils spawn <player>` | admin | Let a player choose their starting place again |
 | `/utils reload` | admin | Reload the configuration, modules and language |

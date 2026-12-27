@@ -27,6 +27,7 @@ public final class CombatLogoutModule extends AbstractModule {
     private final Map<UUID, BukkitTask> actionBarTasks = new ConcurrentHashMap<>();
     private long combatSeconds;
     private boolean friendlyFireMutual;
+    private boolean ignoreCountrymen;
     private long actionBarRefreshTicks;
     private long expiredDisplayTicks;
 
@@ -43,6 +44,7 @@ public final class CombatLogoutModule extends AbstractModule {
     public void onEnable() {
         combatSeconds = config().getLong("combat-seconds", 15);
         friendlyFireMutual = config().getBoolean("friendly-fire-mutual", true);
+        ignoreCountrymen = config().getBoolean("ignore-countrymen", true);
         actionBarRefreshTicks = Math.max(1, config().getLong("action-bar-refresh", 10));
         expiredDisplayTicks = Math.max(0, config().getLong("expired-display-seconds", 3)) * 20;
         registerListener();
@@ -74,9 +76,20 @@ public final class CombatLogoutModule extends AbstractModule {
                 && plugin.whitelist().mutual(victim.getUniqueId(), damager.getUniqueId())) {
             return;
         }
+        if (ignoreCountrymen && countrymen(victim, damager)) return;
 
         tag(victim);
         tag(damager);
+    }
+
+    private boolean countrymen(Player a, Player b) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("Countries")) return false;
+        try {
+            CountriesTab countries = CountriesTab.find();
+            return countries != null && countries.sameCountry(a, b);
+        } catch (LinkageError e) {
+            return false;
+        }
     }
 
     public long combatSeconds() {
