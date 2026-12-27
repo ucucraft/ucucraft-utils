@@ -14,8 +14,8 @@ import java.util.Locale;
 
 /**
  * The tab list: the server's TPS and the viewer's ping below it. Each entry reads
- * {@code [Country] Name ☾ 42 ms}: the country tag, the name in the colour of the player's social
- * rating tier and the away mark come from Countries when it runs; the ping is optional.
+ * {@code Country Name ☾ 42 ms}: the country in the colour of its rating
+ * and the away mark come from Countries when it runs; the ping is optional.
  */
 public final class TabListModule extends AbstractModule {
 
@@ -73,16 +73,16 @@ public final class TabListModule extends AbstractModule {
                 plugin.lang().plain("tab-list.footer", Placeholder.component("tps", tps), Placeholder.component("ping", ping)));
         Component country = Component.empty();
         Component afk = Component.empty();
-        Component name = Component.text(player.getName());
+        Component name = Component.text(player.getName(), NamedTextColor.WHITE);
         CountriesTab tab = countries();
         if (tab != null) {
             try {
-                String countryName = tab.country(player);
-                if (countryName != null) {
-                    country = plugin.lang().plain("tab-list.country", Placeholder.unparsed("country", countryName));
+                var own = tab.country(player);
+                if (own != null) {
+                    // Coloured here, so it wins over a colour around <country> in the language file.
+                    country = plugin.lang().plain("tab-list.country",
+                            Placeholder.component("country", Component.text(own.name(), tab.countryColour(own))));
                 }
-                var colour = tab.ratingColour(player);
-                if (colour != null) name = name.color(colour);
                 if (tab.afk(player)) afk = plugin.lang().plain("tab-list.afk");
             } catch (RuntimeException e) {
                 plugin.getLogger().warning("Countries lookup for the tab list failed: " + e);

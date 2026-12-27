@@ -94,6 +94,11 @@ public final class LangManager {
         return Placeholder.unparsed(key, value);
     }
 
+    /** Whether the language file or the bundled English one has this key. */
+    public boolean has(String key) {
+        return (lang != null && lang.isString(key)) || (fallback != null && fallback.isString(key));
+    }
+
     public MiniMessage mm() {
         return mm;
     }

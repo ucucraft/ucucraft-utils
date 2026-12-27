@@ -88,8 +88,8 @@ invis-kill:
   enabled: true
 
 # 10. The tab list: the server's TPS and your own ping under the list. Each entry reads
-# [Country] Name ☾ 42 ms. With Countries installed the name takes the colour of the player's
-# social rating tier (rating.tiers in the Countries config) and ☾ marks players Countries
+# Country Name ☾ 42 ms. With Countries installed the country takes the colour of its rating
+# (rating.tiers in the Countries config), names stay white, and ☾ marks players Countries
 # counts as AFK (raid.afk there). Text and colours are in lang/<locale>.yml under tab-list.
 tab-list:
   enabled: true
@@ -133,7 +133,47 @@ road-speed:
     - "#wooden_slabs"
     - "#wooden_stairs"
 
-# 13. Distort a player's voice (Simple Voice Chat) while they are invisible.
+# 13. New players choose where they start. Behind the UCUCraft lobby they do it there (proxy.starts in
+# Auth's config on the proxy, with the same ids). Without a choice from it a menu of these places stays
+# open on their first join until they pick one; they cannot move or be hurt meanwhile. Only x and z are needed: they arrive
+# on the ground there. Names and descriptions are in lang/<locale>.yml under
+# spawn-choice.places.<id>; a place without them shows its id. Up to 9 places.
+# /utils spawn <player> asks somebody again.
+spawn-choice:
+  enabled: true
+  # Without a bed, players come back to the place they chose after a death.
+  respawn-there: true
+  # How long a new player waits for the lobby's word before the menu opens here.
+  wait-for-lobby-seconds: 3
+  # Players arrive up to this many blocks from the point, so a group does not land in one spot.
+  scatter: 5
+  # How far to look for dry, solid ground when the point itself is built over or flooded.
+  search-radius: 48
+  # Mark the places on the Dynmap web map, as a layer of their own.
+  on-dynmap: true
+  places:
+    heartland:
+      x: 389
+      z: -478
+      icon: WHEAT
+    snowpine:
+      x: -922
+      z: -2642
+      icon: SPRUCE_SAPLING
+    emberleaf:
+      x: -3349
+      z: 3254
+      icon: ACACIA_SAPLING
+    kharadun:
+      x: 3920
+      z: -827
+      icon: BASALT
+    westwood:
+      x: 6487
+      z: -877
+      icon: BIRCH_SAPLING
+
+# 14. Distort a player's voice (Simple Voice Chat) while they are invisible.
 # Optional: requires the Simple Voice Chat plugin. Inactive if it is not installed.
 # Only proximity-heard listeners get the distorted voice; players in the speaker's
 # voice-chat group always hear them clean, same as normal.
@@ -191,3 +231,11 @@ voice-invis:
   # preset: insectoid - detuned multi ring-mod (beating/buzzing).
   insectoid:
     ring-frequencies: [90.0, 93.0, 97.0]
+
+# 15. Tell players who join without the Simple Voice Chat mod where to download it.
+# Players who have the mod never see this. Inactive without the Simple Voice Chat plugin.
+# The text and the link are voice-hint.message in the language file.
+voice-hint:
+  enabled: true
+  # Seconds after joining, so the message is not lost among the join messages.
+  delay-seconds: 10

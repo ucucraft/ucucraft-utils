@@ -10,13 +10,13 @@ import org.bukkit.entity.Player;
 import java.util.Locale;
 
 /**
- * What the tab list shows from Countries: the player's country, the colour of their social rating
- * tier and whether they are away. Only loaded while Countries is enabled.
+ * What the tab list shows from Countries: the player's country in the colour of
+ * its rating and whether they are away. Only loaded while Countries is enabled.
  */
 final class CountriesTab {
 
     private final CountriesAPI api;
-    private boolean oldApi;
+    private boolean oldCountryApi;
 
     private CountriesTab(CountriesAPI api) {
         this.api = api;
@@ -28,19 +28,19 @@ final class CountriesTab {
         return api == null ? null : new CountriesTab(api);
     }
 
-    /** The player's country name, or null without one. */
-    String country(Player player) {
-        return api.getCountryOf(player).map(CountryView::name).orElse(null);
+    /** The player's country, or null without one. */
+    CountryView country(Player player) {
+        return api.getCountryOf(player).orElse(null);
     }
 
-    /** The colour of the player's rating tier, or null when ratings give none. */
-    TextColor ratingColour(Player player) {
-        if (oldApi) return null;
+    /** The colour of the country's own rating, the average of its citizens'; null when there is none. */
+    TextColor countryColour(CountryView country) {
+        if (oldCountryApi) return null;
         try {
-            return parse(api.getRatingColor(player.getUniqueId()));
+            return parse(api.getCountryRatingColor(country.id()));
         } catch (LinkageError e) {
-            // A Countries build from before getRatingColor: names stay uncoloured.
-            oldApi = true;
+            // A Countries build from before getCountryRatingColor: tags keep the language file's colour.
+            oldCountryApi = true;
             return null;
         }
     }

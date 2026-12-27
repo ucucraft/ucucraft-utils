@@ -4,19 +4,19 @@ version: '${version}'
 api-version: '26.4'
 author: Ucucraft
 description: Server rules for PvP, combat tagging, item limits, and optional Simple Voice Chat integration.
-softdepend: [voicechat, Countries]
+softdepend: [voicechat, Countries, dynmap]
 
 commands:
   utils:
-    description: Your PvP whitelist, and admin tools (combat tag testing, reload).
-    usage: /utils <help|pvp|combat|reload>
+    description: Your PvP whitelist, and admin tools (combat tag testing, asking a player for their starting place again, reload).
+    usage: /utils <help|pvp|combat|spawn|reload>
 
 permissions:
   ucucraft.utils.use:
     description: /utils help and /utils pvp, your own PvP whitelist.
     default: true
   ucucraft.utils.admin:
-    description: /utils combat and /utils reload.
+    description: /utils combat, /utils spawn and /utils reload.
     default: op
   ucucraft.utils.totem-limit.bypass:
     description: Exempts a player from the totem limit. Not granted to operators by default.

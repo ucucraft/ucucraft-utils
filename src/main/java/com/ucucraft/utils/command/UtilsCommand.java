@@ -3,6 +3,7 @@ package com.ucucraft.utils.command;
 import com.ucucraft.utils.UcucraftUtils;
 import com.ucucraft.utils.core.LangManager;
 import com.ucucraft.utils.modules.CombatLogoutModule;
+import com.ucucraft.utils.modules.SpawnChoiceModule;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -14,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Arrays;
 import java.util.List;
 
-/** /utils help|pvp|combat|reload. pvp is for players; combat and reload are admin. */
+/** /utils help|pvp|combat|spawn|reload. pvp is for players; combat, spawn and reload are admin. */
 public final class UtilsCommand implements CommandExecutor, TabCompleter {
 
     static final String USE = "ucucraft.utils.use";
@@ -50,6 +51,7 @@ public final class UtilsCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(plugin.lang().msg("common.reloaded"));
             }
             case "combat" -> combat(sender, args);
+            case "spawn" -> spawn(sender, args);
             default -> sender.sendMessage(plugin.lang().msg("common.usage"));
         }
         return true;
@@ -60,7 +62,27 @@ public final class UtilsCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(plugin.lang().plain("help.pvp"));
         if (!sender.hasPermission(ADMIN)) return;
         sender.sendMessage(plugin.lang().plain("help.combat"));
+        sender.sendMessage(plugin.lang().plain("help.spawn"));
         sender.sendMessage(plugin.lang().plain("help.reload"));
+    }
+
+    /** Lets a player choose their starting place again. */
+    private void spawn(CommandSender sender, String[] args) {
+        if (args.length < 2) {
+            sender.sendMessage(plugin.lang().msg("spawn-choice.usage"));
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage(plugin.lang().msg("common.unknown-player", LangManager.ph("player", args[1])));
+            return;
+        }
+        SpawnChoiceModule module = plugin.modules().module(SpawnChoiceModule.class);
+        if (module == null || !module.ask(target)) {
+            sender.sendMessage(plugin.lang().msg("common.module-disabled", LangManager.ph("module", "spawn-choice")));
+            return;
+        }
+        sender.sendMessage(plugin.lang().msg("spawn-choice.asked", LangManager.ph("player", target.getName())));
     }
 
     private void combat(CommandSender sender, String[] args) {
@@ -105,11 +127,11 @@ public final class UtilsCommand implements CommandExecutor, TabCompleter {
             return sender.hasPermission(USE) ? pvp.complete(Arrays.copyOfRange(args, 1, args.length)) : List.of();
         }
         if (args.length == 1) {
-            List<String> subs = sender.hasPermission(ADMIN) ? List.of("help", "pvp", "combat", "reload") : List.of("help", "pvp");
+            List<String> subs = sender.hasPermission(ADMIN) ? List.of("help", "pvp", "combat", "spawn", "reload") : List.of("help", "pvp");
             return subs.stream().filter(s -> s.startsWith(args[0].toLowerCase())).toList();
         }
         if (!sender.hasPermission(ADMIN)) return List.of();
-        if (args.length == 2 && args[0].equalsIgnoreCase("combat")) {
+        if (args.length == 2 && (args[0].equalsIgnoreCase("combat") || args[0].equalsIgnoreCase("spawn"))) {
             return Bukkit.getOnlinePlayers().stream().map(Player::getName).toList();
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("combat")) {

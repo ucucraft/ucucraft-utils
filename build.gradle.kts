@@ -10,12 +10,15 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://maven.maxhenkel.de/repository/public")
+    maven("https://repo.mikeprimm.com/")
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.4.1.build.90-beta")
     // Optional soft dependency: only used if Simple Voice Chat is installed.
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.27")
+    // Optional soft dependency: the starting places on the web map.
+    compileOnly("us.dynmap:dynmap-api:3.4-beta-3@jar")
     // Optional soft dependency: the tab list's country tag, rating colour and AFK mark.
     if (file("../ucucraft-countries").isDirectory) {
         compileOnly("com.ucucraft:ucucraft-countries:0.9.0")

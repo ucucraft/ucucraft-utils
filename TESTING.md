@@ -29,14 +29,15 @@ No known bugs.
 **Kind:** Needs testing · **Environment:** with Simple Voice Chat and two clients that have the mod
 
 - [ ] The voice features from `config.yml` work, and the plugin starts cleanly without Simple Voice Chat
+- [ ] A player without the mod gets the download message about 10 seconds after joining and the link opens; a player with the mod gets nothing
 
 ### Tab list with Countries on the live server · #8
 
 **Kind:** Needs testing · **Environment:** live server with Countries, then a server without Countries
 
-Checked locally with two clients: country tag, Revered gold and Hostile dark red names, ☾ after a minute idle and gone after a chat line.
+Checked locally with two clients: country tag, ☾ after a minute idle and gone after a chat line.
 
-- [ ] Names change colour when a rating crosses a tier, within a few seconds
+- [ ] The country changes colour when its rating crosses a tier, within a few seconds; names stay white
 - [ ] Leaving or joining a country updates the tag
 - [ ] Without Countries the entries are plain names with ping, and nothing is logged
 - [ ] A tab-list plugin such as TAB, if one is ever installed, does not fight these names
@@ -53,3 +54,12 @@ Checked on a scratch server with a test bot (the modifier is read from the conso
 - [ ] A Mobs steed runs faster on a road and keeps its own speed elsewhere
 - [ ] The view (FOV) change when stepping on and off a road is not distracting
 - [ ] Opening a Countries menu while seated does not leave the view widened or narrowed
+
+### Choosing where to start
+
+**Kind:** Needs testing · **Environment:** live or scratch server with a real client
+
+- [ ] A brand new player sees the menu after the resource packs load, and it comes back when closed
+- [ ] Each of the five places leads to dry ground with room to stand
+- [ ] After a death without a bed the player comes back to their place; with a bed, to the bed
+- [ ] `/utils spawn <player>` shows the menu again

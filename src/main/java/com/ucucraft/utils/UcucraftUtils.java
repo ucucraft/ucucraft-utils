@@ -14,8 +14,10 @@ import com.ucucraft.utils.modules.NoVillagersModule;
 import com.ucucraft.utils.modules.RoadSpeedModule;
 import com.ucucraft.utils.modules.PearlCooldownModule;
 import com.ucucraft.utils.modules.RespawnProtectionModule;
+import com.ucucraft.utils.modules.SpawnChoiceModule;
 import com.ucucraft.utils.modules.TotemLimitModule;
 import com.ucucraft.utils.modules.TabListModule;
+import com.ucucraft.utils.modules.VoiceHintModule;
 import com.ucucraft.utils.modules.VoiceInvisModule;
 import com.ucucraft.utils.service.CombatTagService;
 import com.ucucraft.utils.service.VoiceService;
@@ -70,6 +72,8 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new TabListModule(this));
         moduleManager.register(() -> new NoVillagersModule(this));
         moduleManager.register(() -> new RoadSpeedModule(this));
+        moduleManager.register(() -> new SpawnChoiceModule(this));
+        moduleManager.register(() -> new VoiceHintModule(this));
     }
 
     public ConfigManager configs() {

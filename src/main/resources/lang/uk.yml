@@ -3,7 +3,7 @@ prefix: "<dark_gray>[</dark_gray><white>Сервер</white><dark_gray>]</dark_g
 common:
   no-permission: "<red>У вас немає прав на цю дію."
   reloaded: "<green>Конфігурацію й мовні файли перезавантажено."
-  usage: "<yellow>Використання: <white>/utils <help|pvp|combat|reload></white>"
+  usage: "<yellow>Використання: <white>/utils <help|pvp|combat|spawn|reload></white>"
   players-only: "<red>Цю команду можуть виконувати лише гравці."
   unknown-player: "<red>Гравець <yellow><player></yellow> не в мережі."
   not-a-number: "<red><yellow><value></yellow> — не число."
@@ -13,6 +13,7 @@ help:
   header: "<white>Команди сервера"
   pvp: "<white>/utils pvp <add|remove|list> [гравець]</white> <gray>· друзі, чиї удари не вмикають бойовий режим, коли ви додали одне одного"
   combat: "<white>/utils combat <гравець> [секунди]</white> <gray>· увімкнути гравцю бойовий режим для перевірки"
+  spawn: "<white>/utils spawn <гравець></white> <gray>· дати гравцю знову вибрати місце старту"
   reload: "<white>/utils reload</white> <gray>· перезавантажити конфігурацію й мову"
 
 totem-limit:
@@ -50,11 +51,40 @@ pvp-whitelist:
 tab-list:
   # The logo is a glyph in the ucucraft:logo font from the UcucraftItems pack; the empty lines below
   # it keep the player list from overlapping it (it is 40 pixels tall, a text line is 9).
-  header: "<newline><font:ucucraft:logo>\uE000</font><newline><newline><newline><newline><newline>"
+  header: "<font:ucucraft:logo>\uE000</font><newline><newline><newline><newline>"
   footer: "<newline><gray>TPS</gray> <tps>   <gray>Пінг</gray> <ping><newline>"
-  # One player's entry: [Country] Name ☾ 42 ms. <name> is coloured by the player's social rating
-  # tier; <country> and <afk> are empty without Countries, <ping> without ping-in-names.
+  # One player's entry: Country Name ☾ 42 ms. <country> is coloured by its social rating
+  # and <name> stays white; <country> and <afk> are empty without Countries, <ping> without ping-in-names.
   player: "<country><name><afk><ping>"
-  country: "<dark_gray>[</dark_gray><gray><country></gray><dark_gray>]</dark_gray> "
+  country: "<gray><country></gray> "
   afk: " <gray>☾</gray>"
   ms: "<ms> мс"
+
+spawn-choice:
+  map-layer: "Місця старту"
+  title: "Де ви почнете?"
+  coords: "<dark_gray>X <white><x></white>  Z <white><z></white>"
+  click: "<yellow>Натисніть, щоб почати тут"
+  chosen: "<gray>Ви починаєте тут: <place>, <white><x> <z></white>. Без ліжка ви повертатиметеся сюди після смерті."
+  usage: "<yellow>Використання: <white>/utils spawn <гравець></white>"
+  asked: "<green><yellow><player></yellow> вибирає місце старту."
+  # Один запис на кожен id зі spawn-choice.places у config.yml; <newline> починає новий рядок в about.
+  places:
+    heartland:
+      name: "<yellow>Heartland"
+      about: "<gray>Луки й поля посередині мапи.<newline><gray>М'яка погода, пшениця, вугілля."
+    snowpine:
+      name: "<aqua>Snowpine"
+      about: "<gray>Засніжений ялиновий ліс на півночі,<newline><gray>біля замерзлого моря. Холодно, багато заліза."
+    emberleaf:
+      name: "<gold>Emberleaf"
+      about: "<gray>Савана й край джунглів на спекотному<newline><gray>південному заході, де річка впадає в море."
+    kharadun:
+      name: "<red>Kharadun"
+      about: "<gray>Осінній ліс під східними горами.<newline><gray>Мідь, золото й редстоун."
+    westwood:
+      name: "<green>Westwood"
+      about: "<gray>Березові ліси на західному березі далекої<newline><gray>східної землі. Вугілля, залізо, деревина."
+
+voice-hint:
+  message: "<newline><#D585EE><b>Голосовий чат</b></#D585EE> <gray>Тут спілкуються голосом, а мода у вас ще немає.<newline><gray>Встановіть <white>Simple Voice Chat</white> для Fabric, Forge або NeoForge: <click:open_url:'https://modrinth.com/plugin/simple-voice-chat'><hover:show_text:'<gray>Відкрити modrinth.com'><#AABEEB><u>завантажити</u></#AABEEB></hover></click><newline>"
