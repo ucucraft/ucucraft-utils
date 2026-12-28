@@ -88,3 +88,17 @@ spawn-choice:
 
 voice-hint:
   message: "<newline><#D585EE><b>Voice chat</b></#D585EE> <gray>Players here talk by voice, and you don't have the mod yet.<newline><gray>Get <white>Simple Voice Chat</white> for Fabric, Forge or NeoForge: <click:open_url:'https://modrinth.com/plugin/simple-voice-chat'><hover:show_text:'<gray>Open modrinth.com'><#AABEEB><u>download</u></#AABEEB></hover></click><newline>"
+
+chat-channels:
+  tag:
+    local: "<hover:show_text:'<gray>Local chat: heard nearby'><gray>[L]</gray></hover> "
+    global: "<hover:show_text:'<gray>Global chat: starts with !'><gold>[G]</gold></hover> "
+    country: "<hover:show_text:'<gray>Country chat: /cc'><aqua>[Country]</aqua></hover> "
+  now:
+    local: "<gray>You now talk to <white>players nearby</white>. Start with <gold>!</gold> to reach everybody."
+    global: "<gray>You now talk to <gold>everybody</gold>. <white>/l</white> takes you back."
+    country: "<gray>You now talk to <aqua>your country</aqua>. <white>/l</white> takes you back."
+  no-country: "<red>You're not in a country, so there's no country chat for you yet."
+  unheard:
+    local: "<gray>Nobody is near enough to hear you. Start with <gold>!</gold> to reach everybody, <white><u>or click here</u></white>."
+    country: "<gray>None of your countrymen are online."

@@ -4,6 +4,7 @@ import com.ucucraft.utils.command.UtilsCommand;
 import com.ucucraft.utils.core.ConfigManager;
 import com.ucucraft.utils.core.LangManager;
 import com.ucucraft.utils.core.ModuleManager;
+import com.ucucraft.utils.modules.ChatChannelsModule;
 import com.ucucraft.utils.modules.CombatLogoutModule;
 import com.ucucraft.utils.modules.EasyGappleModule;
 import com.ucucraft.utils.modules.EnchantmentLimitModule;
@@ -74,6 +75,7 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new RoadSpeedModule(this));
         moduleManager.register(() -> new SpawnChoiceModule(this));
         moduleManager.register(() -> new VoiceHintModule(this));
+        moduleManager.register(() -> new ChatChannelsModule(this));
     }
 
     public ConfigManager configs() {

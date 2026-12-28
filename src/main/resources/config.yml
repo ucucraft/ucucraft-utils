@@ -241,3 +241,16 @@ voice-hint:
   enabled: true
   # Seconds after joining, so the message is not lost among the join messages.
   delay-seconds: 10
+
+# 16. Local, global and country chat. A line goes to the players nearby, or with "!" in front to
+# everybody; /cc sends one to the player's country (Countries). /local, /global and /cc without text
+# switch the player's channel until they leave. The console sees every channel, Dynmap's web chat
+# only the global one. The look of a line stays with the chat plugin (LPC).
+chat-channels:
+  enabled: true
+  # The channel players start in: local, global or country.
+  default: local
+  # Starts a global line. Empty for none.
+  global-prefix: "!"
+  # Blocks a local line carries, in the same world.
+  local-radius: 100

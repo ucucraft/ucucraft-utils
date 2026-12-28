@@ -7,6 +7,10 @@ tab list: TPS and your ping under it, and one entry per player (`tab-list` in `c
 
 With the Simple Voice Chat plugin on the server, players who join without the mod get a chat message with a download link (`voice-hint` in `config.yml`, text in `lang/<locale>.yml`). Players with the mod never see it.
 
+## Chat channels
+
+A chat line is heard within 100 blocks (`chat-channels.local-radius`). `!hello` goes to everybody, `/cc hello` to the citizens of your country. `/l` (or `/local`), `/g` (or `/global`) and `/cc` without text switch your channel until you leave. `/l` with text stays UcucraftAuth's login, so a password never lands in chat. Someone nobody hears is told so. The console sees every channel, Dynmap's web chat only the global one. The chat plugin (LPC) still formats the line. An existing `config.yml` needs the `chat-channels` section copied in, or the module stays off.
+
 ## Tab list
 
 Each entry reads `Country Name ☾ 42 ms`. With [Countries](https://github.com/ucucraft/ucucraft-countries) installed, the tag is the player's country in the colour of the country's rating, the average of its citizens'; names stay white. Red is bad, yellow neutral and green good (`rating.tiers` in the Countries config), and ☾ marks a player Countries counts as away (`raid.afk.minutes` there, 5 by default; turning the view, chatting, commands and building reset it). Without Countries the entry is the plain name and ping. `countries: false` drops the Countries parts and `ping-in-names: false` the ping. The text is under `tab-list` in `lang/<locale>.yml`; servers updated from an older build keep their language file, so the new `player`, `country` and `afk` keys are added and the old `name` key is no longer used.
@@ -42,6 +46,7 @@ Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`
 | Command | Who | Effect |
 |---|---|---|
 | `/utils` or `/utils help` | everyone | List the commands you can use |
+| `/local`, `/global` (`/g`), `/cc` `[message]` | everyone | Send a line to that channel, or switch to it |
 | `/utils pvp <add\|remove\|list> [player]` | everyone | Your PvP whitelist. Hits between two players who added each other do not start combat tagging. Citizens of one country need no whitelist: their hits never do (`combat-logout.ignore-countrymen`) |
 | `/utils combat <player> [seconds]` | admin | Combat-tag a player, for testing |
 | `/utils spawn <player>` | admin | Let a player choose their starting place again |
@@ -52,6 +57,7 @@ Targets Paper 26.4 and Java 25. Build from this checkout with `sh gradlew build`
 | Permission | Default | Grants |
 |---|---|---|
 | `ucucraft.utils.use` | true | `/utils help`, `/utils pvp` |
+| `ucucraft.utils.chat` | true | `/local`, `/global`, `/cc` |
 | `ucucraft.utils.admin` | op | `/utils combat`, `/utils spawn`, `/utils reload` |
 | `ucucraft.utils.totem-limit.bypass` | false | No totem limit. Not granted to operators |
 

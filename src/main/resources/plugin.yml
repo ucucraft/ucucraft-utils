@@ -10,8 +10,25 @@ commands:
   utils:
     description: Your PvP whitelist, and admin tools (combat tag testing, asking a player for their starting place again, reload).
     usage: /utils <help|pvp|combat|spawn|reload>
+  local:
+    description: Say something to the players nearby, or switch your chat to them.
+    usage: /local [message]
+    permission: ucucraft.utils.chat
+  global:
+    description: Say something to everybody, or switch your chat to everybody.
+    usage: /global [message]
+    aliases: [g]
+    permission: ucucraft.utils.chat
+  cc:
+    description: Say something to your country, or switch your chat to it.
+    usage: /cc [message]
+    aliases: [countrychat]
+    permission: ucucraft.utils.chat
 
 permissions:
+  ucucraft.utils.chat:
+    description: /local, /global and /cc, the chat channels.
+    default: true
   ucucraft.utils.use:
     description: /utils help and /utils pvp, your own PvP whitelist.
     default: true

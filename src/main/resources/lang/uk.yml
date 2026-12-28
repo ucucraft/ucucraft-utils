@@ -88,3 +88,17 @@ spawn-choice:
 
 voice-hint:
   message: "<newline><#D585EE><b>Голосовий чат</b></#D585EE> <gray>Тут спілкуються голосом, а мода у вас ще немає.<newline><gray>Встановіть <white>Simple Voice Chat</white> для Fabric, Forge або NeoForge: <click:open_url:'https://modrinth.com/plugin/simple-voice-chat'><hover:show_text:'<gray>Відкрити modrinth.com'><#AABEEB><u>завантажити</u></#AABEEB></hover></click><newline>"
+
+chat-channels:
+  tag:
+    local: "<hover:show_text:'<gray>Локальний чат: чути лише поруч'><gray>[Л]</gray></hover> "
+    global: "<hover:show_text:'<gray>Глобальний чат: починайте з !'><gold>[Г]</gold></hover> "
+    country: "<hover:show_text:'<gray>Чат країни: /cc'><aqua>[Країна]</aqua></hover> "
+  now:
+    local: "<gray>Тепер вас чують <white>гравці поруч</white>. Щоб почули всі, почніть з <gold>!</gold>"
+    global: "<gray>Тепер вас чують <gold>усі</gold>. Повернутися: <white>/l</white>."
+    country: "<gray>Тепер вас чує <aqua>ваша країна</aqua>. Повернутися: <white>/l</white>."
+  no-country: "<red>Ви не в країні, тож чату країни у вас поки немає."
+  unheard:
+    local: "<gray>Поруч нікого немає. Щоб почули всі, почніть з <gold>!</gold> <white><u>або натисніть тут</u></white>."
+    country: "<gray>Нікого з ваших співгромадян немає в мережі."
