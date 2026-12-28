@@ -102,3 +102,6 @@ chat-channels:
   unheard:
     local: "<gray>Nobody is near enough to hear you. Start with <gold>!</gold> to reach everybody, <white><u>or click here</u></white>."
     country: "<gray>None of your countrymen are online."
+
+portable-barrels:
+  no-storage: "<red>Barrels can't be put into storage. <gray>Carry them or place them."

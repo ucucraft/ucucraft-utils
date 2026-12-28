@@ -24,6 +24,16 @@ No known bugs.
 - [ ] The totem limit applies, and `ucucraft.utils.totem-limit.bypass` lifts it (operators don't get it automatically)
 - [ ] Respawn protection shows in the action bar and ends as configured
 
+### Portable barrels
+
+**Kind:** Needs testing · **Environment:** a real client
+
+Checked on a scratch server with a server-side player: breaking, placing, explosions, clicks, hoppers and droppers.
+
+- [ ] The tooltip of a full barrel lists its contents
+- [ ] Barrels can't be put into a donkey's saddlebags, a chest boat or a Countries vault
+- [ ] On claimed land nobody else can carry a barrel off
+
 ### Simple Voice Chat integration · #7
 
 **Kind:** Needs testing · **Environment:** with Simple Voice Chat and two clients that have the mod

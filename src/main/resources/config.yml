@@ -254,3 +254,11 @@ chat-channels:
   global-prefix: "!"
   # Blocks a local line carries, in the same world.
   local-radius: 100
+
+# 17. A broken barrel keeps its contents, like a shulker box, also when it is blown up. In return
+# barrels can't be put into chests, ender chests, shulker boxes, other barrels, hoppers, bundles or
+# saddlebags. Shulker boxes inside a barrel drop beside it.
+portable-barrels:
+  enabled: true
+  # Keep empty barrels out of storage too. false: only barrels with something in them.
+  block-empty: true

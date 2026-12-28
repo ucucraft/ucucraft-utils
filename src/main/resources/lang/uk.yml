@@ -102,3 +102,6 @@ chat-channels:
   unheard:
     local: "<gray>Поруч нікого немає. Щоб почули всі, почніть з <gold>!</gold> <white><u>або натисніть тут</u></white>."
     country: "<gray>Нікого з ваших співгромадян немає в мережі."
+
+portable-barrels:
+  no-storage: "<red>Бочки не можна класти у сховища. <gray>Носіть їх із собою або ставте на землю."

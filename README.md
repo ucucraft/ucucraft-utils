@@ -7,6 +7,10 @@ tab list: TPS and your ping under it, and one entry per player (`tab-list` in `c
 
 With the Simple Voice Chat plugin on the server, players who join without the mod get a chat message with a download link (`voice-hint` in `config.yml`, text in `lang/<locale>.yml`). Players with the mod never see it.
 
+## Portable barrels
+
+A broken or blown-up barrel keeps its contents, like a shulker box, and placing it puts them back. In return barrels can't be put into chests or any other storage (`portable-barrels`; `block-empty: false` allows empty ones). Shulker boxes inside a barrel drop beside it. An existing `config.yml` needs the section copied in, or the module stays off.
+
 ## Chat channels
 
 A chat line is heard within 100 blocks (`chat-channels.local-radius`). `!hello` goes to everybody, `/cc hello` to the citizens of your country. `/l` (or `/local`), `/g` (or `/global`) and `/cc` without text switch your channel until you leave. `/l` with text stays UcucraftAuth's login, so a password never lands in chat. Someone nobody hears is told so. The console sees every channel, Dynmap's web chat only the global one. The chat plugin (LPC) still formats the line. An existing `config.yml` needs the `chat-channels` section copied in, or the module stays off.
