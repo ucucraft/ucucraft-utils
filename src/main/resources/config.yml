@@ -262,3 +262,8 @@ portable-barrels:
   enabled: true
   # Keep empty barrels out of storage too. false: only barrels with something in them.
   block-empty: true
+
+# 18. A bell can be crafted: a stick on top, five gold ingots around, a gold nugget at the bottom.
+# Vanilla has no recipe, and the Town Hall needs one. Countries sets the era that allows it.
+bell-recipe:
+  enabled: true

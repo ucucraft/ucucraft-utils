@@ -7,6 +7,10 @@ tab list: TPS and your ping under it, and one entry per player (`tab-list` in `c
 
 With the Simple Voice Chat plugin on the server, players who join without the mod get a chat message with a download link (`voice-hint` in `config.yml`, text in `lang/<locale>.yml`). Players with the mod never see it.
 
+## Bell recipe
+
+A stick on top, five gold ingots around and a gold nugget at the bottom make a bell (`bell-recipe`). Vanilla has none, and the Town Hall needs a bell.
+
 ## Portable barrels
 
 A broken or blown-up barrel keeps its contents, like a shulker box, and placing it puts them back. In return barrels can't be put into chests or any other storage (`portable-barrels`; `block-empty: false` allows empty ones). Shulker boxes inside a barrel drop beside it. An existing `config.yml` needs the section copied in, or the module stays off.

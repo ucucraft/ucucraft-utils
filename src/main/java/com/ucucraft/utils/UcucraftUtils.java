@@ -4,6 +4,7 @@ import com.ucucraft.utils.command.UtilsCommand;
 import com.ucucraft.utils.core.ConfigManager;
 import com.ucucraft.utils.core.LangManager;
 import com.ucucraft.utils.core.ModuleManager;
+import com.ucucraft.utils.modules.BellRecipeModule;
 import com.ucucraft.utils.modules.ChatChannelsModule;
 import com.ucucraft.utils.modules.CombatLogoutModule;
 import com.ucucraft.utils.modules.EasyGappleModule;
@@ -78,6 +79,7 @@ public final class UcucraftUtils extends JavaPlugin {
         moduleManager.register(() -> new VoiceHintModule(this));
         moduleManager.register(() -> new ChatChannelsModule(this));
         moduleManager.register(() -> new PortableBarrelsModule(this));
+        moduleManager.register(() -> new BellRecipeModule(this));
     }
 
     public ConfigManager configs() {
