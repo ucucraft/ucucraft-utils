@@ -11,8 +11,8 @@ enchantment-limit:
   scan-on-pickup: true
   # max-level: cap the level (higher levels are reduced).
   # banned: true removes the enchantment entirely so it never appears.
-  # Empty by default: UCUCraft Skills sets the enchanting levels (ordinary I, Runesmith trims and
-  # carving up to the vanilla maximum), and a cap here would also cut carved gear. Example:
+  # Empty by default: UCUCraft Skills sets the enchanting levels (ordinary I, an Enchanter up to the
+  # vanilla maximum), and a cap here would also cut an Enchanter's gear. Example:
   #   minecraft:protection:
   #     max-level: 3
   enchantments: {}
